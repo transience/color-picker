@@ -38,7 +38,7 @@ exports[`OKLCHPanel > Render > renders correctly 1`] = `
   </span>
   <div
     class="pointer-events-none absolute size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-black ring-2 ring-white/20 transition-transform group-focus-visible:scale-125"
-    style="left: 96.75463209037362%; top: 17.871790794999498%;"
+    style="left: 96.7546%; top: 17.8718%;"
   />
 </div>
 `;

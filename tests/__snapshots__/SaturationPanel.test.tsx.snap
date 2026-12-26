@@ -12,7 +12,7 @@ exports[`SaturationPanel > Render > renders correctly 1`] = `
 >
   <div
     class="pointer-events-none absolute size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-black ring-2 ring-white/20 transition-transform group-focus-visible:scale-125"
-    style="left: 100%; top: 14.901960784313728%;"
+    style="left: 100%; top: 14.902%;"
   />
 </div>
 `;
