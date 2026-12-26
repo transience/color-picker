@@ -150,10 +150,10 @@ describe('ChannelSliders', () => {
 
       expect(root).not.toHaveAttribute('data-interacting');
 
-      fireEvent.pointerDown(hueSlider);
+      fireEvent.pointerDown(hueSlider, { pointerId: 1 });
       expect(root).toHaveAttribute('data-interacting', 'true');
 
-      fireEvent.pointerUp(hueSlider);
+      fireEvent.pointerUp(hueSlider, { pointerId: 1 });
       expect(root).not.toHaveAttribute('data-interacting');
     });
 
@@ -162,9 +162,9 @@ describe('ChannelSliders', () => {
       const root = screen.getByTestId('ChannelSliders');
       const hueSlider = screen.getByRole('slider', { name: /hue/i });
 
-      fireEvent.pointerDown(hueSlider);
+      fireEvent.pointerDown(hueSlider, { pointerId: 1 });
       hueSlider.focus();
-      fireEvent.pointerUp(hueSlider);
+      fireEvent.pointerUp(hueSlider, { pointerId: 1 });
 
       expect(root).not.toHaveAttribute('data-interacting');
     });

@@ -7,17 +7,7 @@ const srcPath = fileURLToPath(new URL('../src', import.meta.url));
 
 const config: StorybookConfig = {
   stories: ['../stories/*.stories.@(ts|tsx|mdx)'],
-  addons: [
-    {
-      name: 'addon-storybook-sync',
-      options: {
-        port: Number(process.env.WEBSTORM_ADDON_STORYBOOK_SYNC_PORT) || undefined,
-      },
-    },
-    '@storybook/addon-docs',
-    '@storybook/addon-a11y',
-    '@storybook/addon-vitest',
-  ],
+  addons: ['@storybook/addon-docs', '@storybook/addon-a11y', '@storybook/addon-vitest'],
   framework: {
     name: '@storybook/react-vite',
     options: {},
@@ -25,6 +15,7 @@ const config: StorybookConfig = {
   typescript: {
     reactDocgen: 'react-docgen-typescript',
   },
+  storySorts: [{ order: ['ColorPicker', 'useColorPicker'] }, { method: 'alphabetical' }],
   async viteFinal(viteConfig, { configType }) {
     return {
       ...viteConfig,

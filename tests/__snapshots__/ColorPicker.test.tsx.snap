@@ -281,7 +281,7 @@ exports[`ColorPicker > Render > renders OKLCH mode by default 1`] = `
     </span>
     <div
       class="pointer-events-none absolute size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-black ring-2 ring-white/20 transition-transform group-focus-visible:scale-125"
-      style="left: 78.20231511888886%; top: 8.252964744844437%;"
+      style="left: 78.2023%; top: 8.25296%;"
     />
   </div>
   <div
@@ -635,7 +635,7 @@ exports[`ColorPicker > Render > renders RGB mode with defaultMode is "rgb"" 1`] 
             aria-hidden="true"
             class="absolute top-1/2 size-5 -translate-y-1/2 rounded-full border-2 border-black dark:border-white bg-white dark:bg-black shadow-md transition-transform cursor-grab peer-disabled:cursor-not-allowed peer-focus-visible:ring-1 peer-focus-visible:ring-black dark:peer-focus-visible:ring-white before:content-[''] before:absolute before:-inset-2 before:rounded-full"
             data-testid="GradientSliderThumb"
-            style="left: calc(0% - 0px);"
+            style="left: calc(0% + 0px);"
           />
         </div>
       </div>

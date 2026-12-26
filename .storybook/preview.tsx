@@ -87,11 +87,6 @@ const preview: Preview = {
       codePanel: true,
     },
     layout: 'fullscreen',
-    options: {
-      storySort: {
-        order: ['ColorPicker', 'useColorPicker', '*'],
-      },
-    },
   },
 };
 
