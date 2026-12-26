@@ -3,7 +3,7 @@ import { formatCSS, getP3MaxChroma, type LCH } from 'colorizr';
 
 import useChannelState from '~/hooks/useChannelState';
 import useEmitLifecycle from '~/hooks/useEmitLifecycle';
-import { deriveOklch, isGrayOklch, withHue } from '~/modules/channels';
+import { deriveOklch, isGrayOklch, type OklchChannels, withHue } from '~/modules/channels';
 import { clamp, resolveLabel } from '~/modules/helpers';
 
 import GradientSlider from '../components/GradientSlider';
@@ -116,16 +116,24 @@ export default function OKLCHSliders(props: OKLCHSlidersProps) {
     [l, h, maxChroma],
   );
 
-  const update = (okLCH: LCH) => {
-    setLch(okLCH);
-    emit(formatCSS(okLCH, { format: 'oklch' }));
+  const relativeChroma =
+    maxChroma > 0 ? clamp(c / maxChroma, 0, 1) : (localLch.relativeChroma ?? 0);
+
+  const update = (okLCH: LCH, keep?: Pick<OklchChannels, 'relativeChroma'>) => {
+    const next = formatCSS(okLCH, { format: 'oklch' });
+
+    setLch({ ...okLCH, ...keep }, next);
+    emit(next);
+  };
+
+  const updateRelative = (lightness: number, nextHue: number) => {
+    const newMaxChroma = getP3MaxChroma({ l: lightness, c: 0, h: nextHue });
+
+    update({ l: lightness, c: relativeChroma * newMaxChroma, h: nextHue }, { relativeChroma });
   };
 
   const handleChangeLightness = (lightness: number) => {
-    const relativeChroma = maxChroma > 0 ? clamp(c / maxChroma, 0, 1) : 0;
-    const newMaxChroma = getP3MaxChroma({ l: lightness, c: 0, h });
-
-    update({ l: lightness, c: relativeChroma * newMaxChroma, h });
+    updateRelative(lightness, h);
   };
 
   const handleChangeChroma = (chroma: number) => {
@@ -134,16 +142,13 @@ export default function OKLCHSliders(props: OKLCHSlidersProps) {
 
   const handleChangeHue = (nextHue: number) => {
     if (isGray && onChangeHue) {
-      setLch({ l, c, h: nextHue });
+      setLch({ ...localLch, h: nextHue });
       onChangeHue(nextHue);
 
       return;
     }
 
-    const relativeChroma = maxChroma > 0 ? clamp(c / maxChroma, 0, 1) : 0;
-    const newMaxChroma = getP3MaxChroma({ l, c: 0, h: nextHue });
-
-    update({ l, c: relativeChroma * newMaxChroma, h: nextHue });
+    updateRelative(l, nextHue);
   };
 
   return (

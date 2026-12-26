@@ -734,6 +734,22 @@ describe('ColorPicker', () => {
       expect(last).toMatch(/\/\s*0/);
     });
 
+    it.each(['rgb(255 0 0 / 50)', 'rgb(300 0 0)', 'oklch(1.5 0.1 30)'])(
+      'clamps the out-of-range color %s',
+      color => {
+        const { unmount } = render(<ColorPicker color={color} showAlpha />);
+
+        expect(screen.getByRole('slider', { name: 'Alpha' })).toHaveAttribute('aria-valuenow', '1');
+        unmount();
+
+        const { rerender } = render(<ColorPicker color="#ff004480" showAlpha />);
+
+        rerender(<ColorPicker color={color} showAlpha />);
+
+        expect(screen.getByRole('slider', { name: 'Alpha' })).toHaveAttribute('aria-valuenow', '1');
+      },
+    );
+
     it('emits without alpha when alpha is 1', () => {
       const onChange = vi.fn();
 
@@ -986,7 +1002,7 @@ describe('ColorPicker', () => {
       }
     });
 
-    it('respects precision=0 (integer output)', () => {
+    it('treats precision=0 as the minimum of 1', () => {
       render(
         <ColorPicker color="#ff0044" onChange={mockOnChange} outputFormat="oklch" precision={0} />,
       );
@@ -995,8 +1011,7 @@ describe('ColorPicker', () => {
 
       const emitted = mockOnChange.mock.calls[0][0] as string;
 
-      expect(emitted).toMatch(/^oklch\(/);
-      expect(emitted).not.toMatch(/\./);
+      expect(emitted).toBe('oklch(60% 0.3 20)');
     });
 
     it('ignores precision for hex output', () => {

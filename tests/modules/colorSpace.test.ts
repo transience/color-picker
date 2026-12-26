@@ -11,6 +11,7 @@ import {
   oklchHueToSrgbHsvHue,
   oklchToP3Hsv,
   p3HsvToOKLCH,
+  parseAlpha,
   preserveHslHue,
   preserveHsvHue,
   preserveOklchHue,
@@ -184,6 +185,23 @@ describe('colorSpace', () => {
       const input = { l: 0.837, c: 0.1, h: 121.83 };
 
       expect(clampOklchToP3(input)).toEqual(input);
+    });
+
+    it('drops the alpha of a parsed color', () => {
+      expect(clampOklchToP3(parseCSS('rgb(255 0 68 / 50%)', 'oklch'))).not.toHaveProperty('alpha');
+    });
+  });
+
+  describe('parseAlpha', () => {
+    it.each([
+      ['#ff0044', 1],
+      ['#ff004400', 0],
+      ['rgb(255 0 68 / 50%)', 0.5],
+      ['rgb(255 0 0 / 50)', 1],
+      ['rgb(300 0 0 / 0.5)', 0.5],
+      ['oklch(1.5 0.1 30)', 1],
+    ])('%s → %d', (color, expected) => {
+      expect(parseAlpha(color)).toBe(expected);
     });
   });
 

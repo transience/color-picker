@@ -18,7 +18,7 @@ Key choices:
 - **Color math is delegated.** Every matrix, gamut check, and format conversion comes from [`colorizr`](https://github.com/gilbarbara/colorizr). This package owns UI, layout, and the coordinate transforms needed to render/interact with the OKLCH panel — nothing else.
 - **Peer React 16.8 – 19.** Hooks-only, no legacy class components.
 - **Tailwind v4 styling, no shipped stylesheet.** Consumers bring their own Tailwind setup. Internals use `cn()` (`clsx` + `tailwind-merge`) so slot overrides actually win.
-- **ESM + CJS, size-limited** (30 kB ESM / 35 kB CJS). Runtime deps are `clsx`, `colorizr`, `tailwind-merge` only.
+- **ESM + CJS, size-limited** (32 kB ESM / 38 kB CJS). Runtime deps are `clsx`, `colorizr`, `tailwind-merge` only.
 - **OKLCH-first UX.** The default mode is OKLCH; the 2D panel renders a P3-HSV canvas at the current hue with an sRGB gamut overlay.
 
 ---
@@ -298,7 +298,7 @@ Use `onChangeStart` / `onChangeEnd` for value-bearing logic (e.g. snapshotting a
 
 Notable details:
 
-- **OKLCH sliders** (`OKLCHSliders.tsx`) — chroma's `maxValue` is dynamic: `getP3MaxChroma({ l, c: 0, h })`. When lightness or hue changes, the handler preserves _relative_ chroma (`c / oldMaxChroma * newMaxChroma`), which keeps the slider thumb's visual position intuitive across mode/L/H changes. The L/C/H gradients are regenerated on every value change; the hue gradient is a static constant (`oklchHueGradient`).
+- **OKLCH sliders** (`OKLCHSliders.tsx`) — chroma's `maxValue` is dynamic: `getP3MaxChroma({ l, c: 0, h })`. When lightness or hue changes, the handler preserves _relative_ chroma (`c / oldMaxChroma * newMaxChroma`), which keeps the slider thumb's visual position intuitive across mode/L/H changes. Black and white have no chroma range, so the ratio is kept in the local channel state and restores the chroma when lightness moves away; an external color resets it. The L/C/H gradients are regenerated on every value change; the hue gradient is a static constant (`oklchHueGradient`).
 - **Local channel state.** The HSL, RGB and OKLCH sliders and `ChannelInputs` read their values through `useChannelState(color, derive)` (`src/hooks/useChannelState.ts`) with the `derive` functions in `src/modules/channels.ts`. The `color` string they receive can't carry everything they show — HSL/RGB lose fractions to the parent's hex round-trip, and HSL/OKLCH lose the hue at zero saturation/chroma — so `derive` gets the previous values and keeps what the string doesn't express. Edits set the local values directly, with the string they emit so `derive` can recognize the echo; an incoming color re-derives during render (not in an effect), so the controls never paint a frame behind it. (Start/Change/End plumbing lives in `useEmitLifecycle<string>` — see §7.)
 - **Gradient tracks** use the CSS `background` shorthand directly — `AlphaSlider` layers a gradient with a checkerboard tile via a comma-separated value.
 

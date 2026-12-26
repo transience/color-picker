@@ -38,6 +38,42 @@ describe('OKLCHSliders', () => {
     restoreRAF();
   });
 
+  describe('relative chroma at the lightness ends', () => {
+    const setLightness = (value: string) => {
+      const input = screen.getByRole('textbox', { name: /lightness/i });
+
+      fireEvent.change(input, { target: { value } });
+      fireEvent.blur(input);
+    };
+
+    it.each(['0', '100'])('restores the color after lightness reaches %s', end => {
+      render(<Controlled />);
+
+      setLightness('50');
+      const before = mockOnChange.mock.lastCall?.[0];
+
+      setLightness(end);
+      expect(parseCSS(mockOnChange.mock.lastCall?.[0], 'oklch').c).toBe(0);
+
+      setLightness('50');
+      const after = parseCSS(mockOnChange.mock.lastCall?.[0], 'oklch');
+      const expected = parseCSS(before, 'oklch');
+
+      expect(after.c).toBeCloseTo(expected.c, 4);
+      expect(after.h).toBeCloseTo(expected.h, 3);
+    });
+
+    it('stays gray when black comes from outside', () => {
+      const { rerender } = render(<OKLCHSliders onChange={mockOnChange} />);
+
+      setLightness('50');
+      rerender(<OKLCHSliders color="#000000" onChange={mockOnChange} />);
+      setLightness('40');
+
+      expect(parseCSS(mockOnChange.mock.lastCall?.[0], 'oklch').c).toBe(0);
+    });
+  });
+
   describe('Render', () => {
     it('renders L, C, H sliders', () => {
       const { container } = render(<OKLCHSliders />);

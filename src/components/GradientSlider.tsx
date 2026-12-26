@@ -282,7 +282,8 @@ export default function GradientSlider(props: GradientSliderProps) {
     notifyBlur();
   };
 
-  const percentage = clamp(((value - minValue) / (maxValue - minValue)) * 100, 0, 100);
+  const range = maxValue - minValue;
+  const percentage = range > 0 ? clamp(((value - minValue) / range) * 100, 0, 100) : 0;
   const left = `calc(${percentage.toFixed(3)}% - ${(percentage * thumbOffset).toFixed(3)}px)`;
 
   return (

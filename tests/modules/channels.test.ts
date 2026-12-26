@@ -9,6 +9,14 @@ import {
 } from '~/modules/channels';
 
 describe('channels', () => {
+  it.each([
+    ['deriveHsl', deriveHsl],
+    ['deriveOklch', deriveOklch],
+    ['deriveRgb', deriveRgb],
+  ])('%s drops the alpha of the color', (_, derive) => {
+    expect(derive('rgb(200 30 68 / 50%)')).not.toHaveProperty('alpha');
+  });
+
   describe('deriveHsl', () => {
     it('parses the color without previous channels', () => {
       expect(deriveHsl('#ff0000')).toEqual({ h: 0, s: 100, l: 50 });
@@ -87,6 +95,11 @@ describe('channels', () => {
       expect(isGrayColor('hsl(208 1% 11%)')).toBe(true);
       expect(isGrayColor('#808080')).toBe(true);
       expect(isGrayColor('hsl(208 10% 50%)')).toBe(false);
+    });
+
+    it('clamps out-of-range colors', () => {
+      expect(isGrayColor('rgb(300 300 300)')).toBe(true);
+      expect(isGrayColor('rgb(300 0 0)')).toBe(false);
     });
   });
 

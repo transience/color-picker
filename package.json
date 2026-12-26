@@ -41,7 +41,7 @@
   },
   "dependencies": {
     "clsx": "^2.1.1",
-    "colorizr": "^5.1.1",
+    "colorizr": "^6.0.0",
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
@@ -125,12 +125,12 @@
     {
       "name": "commonjs",
       "path": "./dist/index.cjs",
-      "limit": "35 kB"
+      "limit": "38 kB"
     },
     {
       "name": "esm",
       "path": "./dist/index.js",
-      "limit": "30 kB"
+      "limit": "32 kB"
     }
   ],
   "packageManager": "pnpm@12.21.0+sha512.66fd8278ee28935ce951792d34367ff3af5c432a2756445823029533835b8da529bbe0be5130afd56ed0713fb8789e47bad82d93bd5ae2fe54b15562d6276ef0"

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { convertCSS, formatCSS, opacity, parseCSS } from 'colorizr';
+import { convertCSS, formatCSS, parseCSS } from 'colorizr';
 
 import { DEFAULT_COLOR, DEFAULT_MODES } from '~/constants';
 import { isGrayOklch } from '~/modules/channels';
@@ -11,6 +11,7 @@ import {
   isGrayHsv,
   isOklchInSRGB,
   oklchHueToSrgbHsvHue,
+  parseAlpha,
   preserveHsvHue,
   preserveOklchHue,
 } from '~/modules/colorSpace';
@@ -96,7 +97,7 @@ export default function useColorPicker(props: ColorPickerProps): UseColorPickerR
 
   const initialColor = color ?? DEFAULT_COLOR;
 
-  const [alpha, setAlpha] = useState<number>(() => (showAlpha ? opacity(initialColor) : 1));
+  const [alpha, setAlpha] = useState<number>(() => (showAlpha ? parseAlpha(initialColor) : 1));
   const [displayFormatState, setDisplayFormatState] = useState<ColorFormat>(displayFormatProp);
   const [hsv, setHsv] = useState<HSV>(() =>
     colorToHsv(formatCSS(clampOklchToP3(parseCSS(initialColor, 'oklch')), { format: 'oklch' })),
@@ -176,7 +177,7 @@ export default function useColorPicker(props: ColorPickerProps): UseColorPickerR
       commitColor(color);
 
       if (showAlphaRef.current) {
-        setAlpha(opacity(color));
+        setAlpha(parseAlpha(color));
       }
     }
   }, [color, commitColor]);
@@ -257,7 +258,7 @@ export default function useColorPicker(props: ColorPickerProps): UseColorPickerR
       const oklchValue = formatCSS(commitColor(value), { format: 'oklch' });
 
       if (showAlphaRef.current) {
-        const nextAlpha = opacity(value);
+        const nextAlpha = parseAlpha(value);
 
         setAlpha(nextAlpha);
         alphaRef.current = nextAlpha;

@@ -4,6 +4,12 @@ import ChannelInputs from '~/ChannelInputs';
 import { fireEvent, render, screen } from '~/test-utils';
 
 describe('ChannelInputs', () => {
+  it.each(['hsl', 'oklch', 'rgb'] as const)('clamps an out-of-range color in %s mode', mode => {
+    render(<ChannelInputs color="rgb(300 0 0)" mode={mode} />);
+
+    expect(screen.getAllByRole('textbox')).toHaveLength(3);
+  });
+
   describe('Render', () => {
     it('renders correctly in HSL mode', () => {
       render(<ChannelInputs mode="hsl" />);

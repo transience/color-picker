@@ -92,7 +92,7 @@ See the [Storybook demo](https://transience.github.io/color-picker/) for layout 
 | **onChangeEnd**<br />Fires once when the user finishes interacting — pointer release, 600 ms after the last keystroke, or numeric-input blur. | `(value: string) => void` | — |
 | **onChangeMode**<br />Called when the user flips the mode via the switcher. | `(mode: ColorMode) => void` | — |
 | **outputFormat**<br />Format `onChange` emits in. `'auto'` follows `mode` (`'oklch'` → `'oklch'`, else `'hex'`). When set, source of truth (settings radio disabled); runtime change re-emits via `onChange`. | `ColorFormat` | `'auto'` |
-| **precision**<br />Decimal digits for non-hex output. Ignored for `hex`. | `number` | `5` |
+| **precision**<br />Decimal digits for non-hex output (minimum `1`). Ignored for `hex`. | `number` | `5` |
 | **showAlpha**<br />Renders an alpha slider and appends alpha to emitted values when `< 1`. | `boolean` | `false` |
 | **showColorInput**<br />Shows the text color input with the current value formatted per `displayFormat`. | `boolean` | `true` |
 | **showEyeDropper**<br />Adds a screen color picker button. Silently omitted in browsers without `window.EyeDropper` (currently Chromium-only). | `boolean` | `true` |

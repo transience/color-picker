@@ -219,6 +219,26 @@ describe('ColorInput', () => {
   });
 
   describe('CSS color formats', () => {
+    it.each(['transparent', 'oklch(0.7 0.5 30)'])('emits %s', value => {
+      render(<ColorInput onChange={mockOnChange} value="" />);
+      const input = screen.getByLabelText('Color value');
+
+      fireEvent.focus(input);
+      fireEvent.change(input, { target: { value } });
+
+      expect(mockOnChange).toHaveBeenCalledWith(value);
+    });
+
+    it.each(['hsl(120, 50, 50)', 'rgb(300 0 0)'])('does not emit %s', value => {
+      render(<ColorInput onChange={mockOnChange} value="" />);
+      const input = screen.getByLabelText('Color value');
+
+      fireEvent.focus(input);
+      fireEvent.change(input, { target: { value } });
+
+      expect(mockOnChange).not.toHaveBeenCalled();
+    });
+
     it('emits valid rgb() string', () => {
       render(<ColorInput onChange={mockOnChange} value="" />);
       const input = screen.getByLabelText('Color value');

@@ -8,7 +8,7 @@ const NARROW_FORMATS: ReadonlySet<ColorFormat> = new Set(['hex', 'hsl', 'rgb']);
  * Format `color` in the target `format`. Use `alpha` to emit a value with
  * alpha (for hex this yields 8-digit hex; for other formats the
  * `formatCSS`/`alpha` option is used). Omit `alpha` or pass `1` for an opaque
- * result. `precision` forwards to `formatCSS` (decimal digits; no-op for hex).
+ * result. `precision` forwards to `formatCSS` (minimum 1; no-op for hex).
  *
  * `'auto'` is NOT a valid format here — resolve it via `resolveDisplayFormat`
  * or `resolveOutputFormat` first.
@@ -29,7 +29,12 @@ export function formatColor(
 
   const model = parseCSS(color, format);
 
-  return formatCSS(model, { format, alpha: withAlpha, precision });
+  return formatCSS(model, {
+    format,
+    alpha: withAlpha,
+    // formatCSS only accepts integers of 1 or more
+    precision: precision === undefined ? undefined : Math.max(1, Math.trunc(precision) || 1),
+  });
 }
 
 /**

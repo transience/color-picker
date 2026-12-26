@@ -39,6 +39,12 @@ describe('HSLSliders', () => {
     restoreRAF();
   });
 
+  it('clamps an out-of-range color', () => {
+    render(<HSLSliders color="rgb(300 0 0)" onChange={mockOnChange} />);
+
+    expect(screen.getAllByRole('slider')).toHaveLength(3);
+  });
+
   describe('Render', () => {
     it('renders H, S, L sliders', () => {
       const { container } = render(<HSLSliders />);

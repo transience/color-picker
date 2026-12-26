@@ -283,7 +283,7 @@ export interface ColorPickerProps extends OklchPanelOptions {
    */
   outputFormat?: ColorFormat;
   /**
-   * Decimal digits of precision for non-hex output.
+   * Decimal digits of precision for non-hex output. Values below 1 are treated as 1.
    *
    * Ignored for hex output.
    * @default 5
