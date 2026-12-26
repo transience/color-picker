@@ -7,6 +7,17 @@ import {
 
 describe('format', () => {
   describe('formatColor', () => {
+    it.each([
+      [2.5, 2],
+      [0.5, 1],
+      [-3, 1],
+      [Number.NaN, 1],
+    ])('treats precision %d as %d', (precision, expected) => {
+      expect(formatColor('#ff0044', 'oklch', undefined, precision)).toBe(
+        formatColor('#ff0044', 'oklch', undefined, expected),
+      );
+    });
+
     describe('hex', () => {
       it('returns 6-digit hex when alpha is omitted', () => {
         expect(formatColor('rgb(255 0 0)', 'hex')).toBe('#ff0000');

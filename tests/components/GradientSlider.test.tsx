@@ -322,6 +322,12 @@ describe('GradientSlider', () => {
       expect(mockOnChange).toHaveBeenLastCalledWith(20);
     });
 
+    it('places the thumb at the start when the range is empty', () => {
+      render(<Controlled initial={0} maxValue={0} minValue={0} />);
+
+      expect(screen.getByTestId('GradientSliderThumb').style.left).toContain('0%');
+    });
+
     it('toggles cursor-grabbing on the thumb during drag', () => {
       render(<Controlled initial={50} />);
       const thumb = screen.getByTestId('GradientSliderThumb');

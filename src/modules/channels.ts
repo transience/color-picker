@@ -3,9 +3,18 @@ import { convertCSS, formatCSS, type HSL, isHex, type LCH, parseCSS, type RGB } 
 import { ACHROMATIC_CHROMA, preserveHslHue, preserveOklchHue } from './colorSpace';
 
 /**
+ * `relativeChroma` is the chroma's share of the gamut max. Black and white have
+ * no chroma range, so it's kept there to restore the color when lightness moves.
+ */
+export interface OklchChannels extends LCH {
+  relativeChroma?: number;
+}
+
+/**
  * `derive` functions for `useChannelState`. Each turns a CSS color into the
  * channel values a control shows, keeping from `previous` what the string
- * can't express.
+ * can't express. Alpha is dropped: it isn't a channel here, and `formatCSS`
+ * would write it into every emitted color.
  */
 
 // The more precise local values win over our own echo, and over a hex string
@@ -18,23 +27,38 @@ function isOwnColor(color: string, previous: HSL | RGB, isEcho: boolean): boolea
 }
 
 export function deriveHsl(color: string, previous?: HSL, isEcho = false): HSL {
-  if (!previous) return parseCSS(color, 'hsl');
-  if (isOwnColor(color, previous, isEcho)) return previous;
+  if (previous && isOwnColor(color, previous, isEcho)) return previous;
 
-  return preserveHslHue(parseCSS(color, 'hsl'), previous);
+  const { h, l, s } = parseCSS(color, 'hsl');
+  const next = { h, s, l };
+
+  return previous ? preserveHslHue(next, previous) : next;
 }
 
 // OKLCH strings write hue as `none` at zero chroma.
-export function deriveOklch(color: string, previous?: LCH): LCH {
-  const next = parseCSS(color, 'oklch');
+export function deriveOklch(
+  color: string,
+  previous?: OklchChannels,
+  isEcho = false,
+): OklchChannels {
+  const { c, h, l } = parseCSS(color, 'oklch');
+  const next = { l, c, h };
 
-  return previous ? preserveOklchHue(next, previous) : next;
+  if (!previous) return next;
+
+  const channels = preserveOklchHue(next, previous);
+
+  return isEcho && previous.relativeChroma !== undefined
+    ? { ...channels, relativeChroma: previous.relativeChroma }
+    : channels;
 }
 
 export function deriveRgb(color: string, previous?: RGB, isEcho = false): RGB {
   if (previous && isOwnColor(color, previous, isEcho)) return previous;
 
-  return parseCSS(color, 'rgb');
+  const { b, g, r } = parseCSS(color, 'rgb');
+
+  return { r, g, b };
 }
 
 /**
@@ -42,7 +66,7 @@ export function deriveRgb(color: string, previous?: RGB, isEcho = false): RGB {
  * the color no longer shows.
  */
 export function isGrayColor(color: string): boolean {
-  const { b, g, r } = parseCSS(convertCSS(color, 'hex'), 'rgb');
+  const { b, g, r } = parseCSS(parseCSS(color, 'hex'), 'rgb');
 
   return r === g && g === b;
 }

@@ -65,11 +65,14 @@ function rgbToHsv(r: number, g: number, b: number): HSV {
  * authoring ceiling. Every chroma-writing control already caps at
  * `getP3MaxChroma`; this enforces the same invariant on colors entering state
  * from input/paste/eyedropper/controlled prop, keeping the controls coherent.
+ *
+ * Returns only L/C/H: parsed colors can carry an `alpha` that `formatCSS` would
+ * write out, and the picker owns alpha separately.
  */
-export function clampOklchToP3(oklch: OklchColor): OklchColor {
-  const maxChroma = getP3MaxChroma({ l: oklch.l, c: 0, h: oklch.h });
+export function clampOklchToP3({ c, h, l }: OklchColor): OklchColor {
+  const maxChroma = getP3MaxChroma({ l, c: 0, h });
 
-  return { ...oklch, c: clamp(oklch.c, 0, maxChroma) };
+  return { l, c: clamp(c, 0, maxChroma), h };
 }
 
 export function colorToHsv(color: string): HSV {
@@ -279,6 +282,14 @@ export function p3HsvToOKLCH(h: number, s: number, v: number): { c: number; h: n
   if (oklchH < 0) oklchH += 360;
 
   return { c: oklchC, h: oklchH, l: labL };
+}
+
+/**
+ * Alpha of a CSS color. `parseCSS` clamps out-of-range values, where
+ * colorizr's `opacity` throws on them.
+ */
+export function parseAlpha(color: string): number {
+  return parseCSS(color, 'oklch').alpha ?? 1;
 }
 
 /**

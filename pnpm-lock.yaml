@@ -179,8 +179,8 @@ importers:
         specifier: ^2.1.1
         version: 2.1.1
       colorizr:
-        specifier: ^5.1.1
-        version: 5.1.1
+        specifier: ^6.0.0
+        version: 6.0.0
       tailwind-merge:
         specifier: ^3.7.3
         version: 3.7.3
@@ -2181,8 +2181,8 @@ packages:
   color-name@1.1.4:
     resolution: {integrity: sha512-dOy+3AuW3a2wNbZHIuMZpTcgjGuLU/uBL/ubcZF9OXbDo8ff4O8yVp5Bf0efS8uEoYo5q4Fx7dY9OgQGXgAsQA==}
 
-  colorizr@5.1.1:
-    resolution: {integrity: sha512-NK+aBGNcsFOfPMFzhbqYg07Cm/qNSUi90Wrddq6JyuTI88xSOt7aP5BTkPTrZPE4asXmxnTqo+lTGywtZ5ucvQ==}
+  colorizr@6.0.0:
+    resolution: {integrity: sha512-LSsC3vB/sR18SzkB9ywHvi2Pb+VHLlue6toMDdLI5OMaI7v0riseR1w7PkBqeu2UK0UlUeBRXb21qVT/NOVSVg==}
 
   commander@10.0.1:
     resolution: {integrity: sha512-y4Mg2tXshplEbSGzx7amzPwKKOCGuoSRP/CjEdwwk0FOGlUbq6lKuoyDZTNZkmxHdJtp54hdfY/JUrdL7Xfdug==}
@@ -5510,7 +5510,7 @@ snapshots:
 
   color-name@1.1.4: {}
 
-  colorizr@5.1.1: {}
+  colorizr@6.0.0: {}
 
   commander@10.0.1: {}
 
