@@ -174,6 +174,9 @@ export default function useColorPicker(props: ColorPickerProps): UseColorPickerR
 
   useEffect(() => {
     if (color !== undefined && color !== lastEmittedRef.current) {
+      // The parent now holds this value, so a later return to an earlier one
+      // isn't mistaken for our own echo.
+      lastEmittedRef.current = color;
       commitColor(color);
 
       if (showAlphaRef.current) {

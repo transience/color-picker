@@ -125,7 +125,7 @@ Plus:
 - **`alpha`** — only read when `showAlpha` is on; merged into emitted values only when `alpha < 1`.
 - **`mode`**, **`displayFormat`**, **`outputFormat`** — UI state.
 
-When the controlled `color` prop changes, an effect re-derives both `hsv` and `oklch` from it — clamped per the invariant above — guarded by `lastEmittedRef` so self-induced updates don't loop.
+When the controlled `color` prop changes, an effect re-derives both `hsv` and `oklch` from it — clamped per the invariant above — guarded by `lastEmittedRef` so self-induced updates don't loop. The effect stores the new prop value in the ref, so returning to an earlier color still syncs.
 
 ### Refs shadow state
 

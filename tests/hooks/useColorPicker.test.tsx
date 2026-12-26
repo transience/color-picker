@@ -5,6 +5,19 @@ import useColorPicker, { defaultProps } from '~/hooks/useColorPicker';
 import { hsvToHex, isOklchInSRGB } from '~/modules/colorSpace';
 
 describe('useColorPicker', () => {
+  it('follows the color prop back to its initial value', () => {
+    const { rerender, result } = renderHook(
+      ({ color }) => useColorPicker({ color, displayFormat: 'hex' }),
+      { initialProps: { color: '#ff0000' } },
+    );
+
+    rerender({ color: '#0000ff' });
+    expect(result.current.displayValue).toBe('#0000ff');
+
+    rerender({ color: '#ff0000' });
+    expect(result.current.displayValue).toBe('#ff0000');
+  });
+
   describe('defaultProps', () => {
     it('exports the resolved default configuration', () => {
       expect(defaultProps).toEqual({
