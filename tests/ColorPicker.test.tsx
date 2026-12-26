@@ -750,6 +750,16 @@ describe('ColorPicker', () => {
       },
     );
 
+    it('restores the alpha when the color prop returns to its initial value', () => {
+      const { rerender } = render(<ColorPicker color="#ff004480" showAlpha />);
+
+      rerender(<ColorPicker color="#0000ff" showAlpha />);
+      expect(screen.getByRole('slider', { name: 'Alpha' })).toHaveAttribute('aria-valuenow', '1');
+
+      rerender(<ColorPicker color="#ff004480" showAlpha />);
+      expect(screen.getByRole('slider', { name: 'Alpha' })).toHaveAttribute('aria-valuenow', '0.5');
+    });
+
     it('emits without alpha when alpha is 1', () => {
       const onChange = vi.fn();
 
