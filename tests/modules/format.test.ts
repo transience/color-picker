@@ -8,6 +8,16 @@ import {
 describe('format', () => {
   describe('formatColor', () => {
     it.each([
+      ['hex', '#ff0000', '#ff00004d'],
+      ['hsl', 'hsl(0 100% 50%)', 'hsl(0 100% 50% / 30%)'],
+      ['rgb', 'rgb(255 0 0)', 'rgb(255 0 0 / 30%)'],
+    ] as const)('replaces the alpha of the input in %s', (format, opaque, translucent) => {
+      expect(formatColor('rgb(255 0 0 / 50%)', format)).toBe(opaque);
+      expect(formatColor('rgb(255 0 0 / 50%)', format, 1)).toBe(opaque);
+      expect(formatColor('rgb(255 0 0 / 50%)', format, 0.3)).toBe(translucent);
+    });
+
+    it.each([
       [2.5, 2],
       [0.5, 1],
       [-3, 1],

@@ -19,19 +19,18 @@ export function formatColor(
   alpha?: number,
   precision?: number,
 ): string {
-  const withAlpha = alpha !== undefined && alpha < 1 ? alpha : undefined;
+  // An explicit 1 removes any alpha the input carries; colorizr keeps it otherwise.
+  const outputAlpha = alpha !== undefined && alpha < 1 ? alpha : 1;
 
   if (format === 'hex') {
-    const hex = convertCSS(color, 'hex');
-
-    return withAlpha !== undefined ? addAlphaToHex(hex, withAlpha) : hex;
+    return addAlphaToHex(convertCSS(color, 'hex'), outputAlpha);
   }
 
   const model = parseCSS(color, format);
 
   return formatCSS(model, {
     format,
-    alpha: withAlpha,
+    alpha: outputAlpha,
     // formatCSS only accepts integers of 1 or more
     precision: precision === undefined ? undefined : Math.max(1, Math.trunc(precision) || 1),
   });

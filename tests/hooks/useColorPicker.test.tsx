@@ -5,6 +5,23 @@ import useColorPicker, { defaultProps } from '~/hooks/useColorPicker';
 import { hsvToHex, isOklchInSRGB } from '~/modules/colorSpace';
 
 describe('useColorPicker', () => {
+  it.each(['#000000', '#ff0000'])(
+    'emits the new alpha when color and outputFormat change together from %s',
+    initialColor => {
+      const onChange = vi.fn();
+      const { rerender } = renderHook(
+        ({ color, outputFormat }: { color: string; outputFormat: 'hex' | 'rgb' }) =>
+          useColorPicker({ color, onChange, outputFormat, showAlpha: true }),
+        { initialProps: { color: initialColor, outputFormat: 'rgb' } },
+      );
+
+      rerender({ color: 'rgb(0 0 0 / 50%)', outputFormat: 'hex' });
+
+      expect(onChange).toHaveBeenCalledTimes(1);
+      expect(onChange).toHaveBeenCalledWith('#00000080');
+    },
+  );
+
   it('follows the color prop back to its initial value', () => {
     const { rerender, result } = renderHook(
       ({ color }) => useColorPicker({ color, displayFormat: 'hex' }),

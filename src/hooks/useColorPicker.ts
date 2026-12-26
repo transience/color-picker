@@ -180,7 +180,11 @@ export default function useColorPicker(props: ColorPickerProps): UseColorPickerR
       commitColor(color);
 
       if (showAlphaRef.current) {
-        setAlpha(parseAlpha(color));
+        const nextAlpha = parseAlpha(color);
+
+        // The re-emit effects below run before the state update lands.
+        alphaRef.current = nextAlpha;
+        setAlpha(nextAlpha);
       }
     }
   }, [color, commitColor]);
